@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { getPublishedGuides } from '@/lib/guides'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,14 +15,17 @@ export async function GET(req: NextRequest) {
 
   try {
     const host = req.headers.get('host') || DEFAULT_HOST
+    const guides = getPublishedGuides()
 
-    const urls = [
-      `https://${host}/`,
-      `https://${host}/sitemap.xml`,
-      `https://${host}/robots.txt`,
-      `https://${host}/privacy`,
-      `https://${host}/terms`,
+    const paths = [
+      '/',
+      '/sitemap.xml',
+      '/robots.txt',
+      '/privacy',
+      '/terms',
+      ...(guides.length ? ['/guides', ...guides.map((g) => `/guides/${g.slug}`)] : []),
     ]
+    const urls = paths.map((p) => `https://${host}${p}`)
 
     const payload = {
       host,
