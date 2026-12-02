@@ -304,10 +304,10 @@ async function requestOpenRouter(
         usage: data.usage,
       },
     }
-  } catch (err: any) {
+  } catch (err) {
     return {
       success: false,
-      error: err?.message || 'Network or parse error',
+      error: (err instanceof Error && err.message) || 'Network or parse error',
     }
   }
 }
@@ -480,7 +480,7 @@ export async function fetchLiveNews(forceRefresh = false): Promise<NewsStory[]> 
 
   // Try Redis first
   try {
-    let redisStories = await redis.get<any>('simplybignews:live_stories')
+    let redisStories: unknown = await redis.get<unknown>('simplybignews:live_stories')
     if (typeof redisStories === 'string') {
       try { redisStories = JSON.parse(redisStories) } catch {}
     }
@@ -554,7 +554,7 @@ export async function fetchLiveNews(forceRefresh = false): Promise<NewsStory[]> 
 
   const feedResults = await Promise.allSettled(promises)
   
-  const allRawStories: any[] = []
+  const allRawStories: Extract<(typeof feedResults)[number], { status: 'fulfilled' }>['value'] = []
   feedResults.forEach((res) => {
     if (res.status === 'fulfilled' && res.value.length > 0) {
       allRawStories.push(...res.value)

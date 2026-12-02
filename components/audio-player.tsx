@@ -17,6 +17,7 @@ export function AudioPlayer({ title, textToRead, compact = false }: AudioPlayerP
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser-only read after hydration; lazy useState init would cause an SSR hydration mismatch
       setIsSupported(false)
     }
 

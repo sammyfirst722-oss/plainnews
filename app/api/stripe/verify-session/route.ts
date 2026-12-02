@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
-import { checkVipSession } from '@/lib/stripe-vip'
+import { checkVipSession, type VipSessionLike } from '@/lib/stripe-vip'
 
 // Best-effort per-instance limiter (defence in depth; Stripe lookups are cheap but should not be spammed).
 const hits = new Map<string, number[]>()
@@ -31,9 +31,9 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const stripe = new Stripe(stripeKey, { apiVersion: '2024-04-10' as any })
+    const stripe = new Stripe(stripeKey, { apiVersion: '2024-04-10' as unknown as Stripe.LatestApiVersion })
     const session = await stripe.checkout.sessions.retrieve(sessionId)
-    const result = checkVipSession(session as any, Math.floor(Date.now() / 1000))
+    const result = checkVipSession(session as unknown as VipSessionLike, Math.floor(Date.now() / 1000))
     if (!result.ok) {
       return NextResponse.json({ ok: false, reason: result.reason }, { status: 402 })
     }

@@ -16,7 +16,7 @@ export function isAndroidApp(): boolean {
   const fromPlayApp = typeof document !== 'undefined' && (document.referrer || '').includes('android-app://')
   const standalone = !!window.matchMedia?.('(display-mode: standalone)').matches
   const android = (navigator.userAgent || '').includes('Android')
-  const digitalGoods = typeof (window as any).getDigitalGoodsService === 'function'
+  const digitalGoods = typeof (window as Window & { getDigitalGoodsService?: unknown }).getDigitalGoodsService === 'function'
   const inApp = Boolean(fromPlayApp || (standalone && android) || digitalGoods)
 
   if (inApp) {

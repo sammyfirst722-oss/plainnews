@@ -424,9 +424,11 @@ export function NewsIqHeaderPill({ onOpenModal }: { onOpenModal: () => void }) {
   const [profile, setProfile] = useState<NewsIqProfile>(getStoredProfile())
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser-only read after hydration; lazy useState init would cause an SSR hydration mismatch
     setProfile(getStoredProfile())
-    const handleUpdate = (e: any) => {
-      if (e.detail) setProfile(e.detail)
+    const handleUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<NewsIqProfile>).detail
+      if (detail) setProfile(detail)
     }
     window.addEventListener('simplybignews_iq_updated', handleUpdate)
     return () => window.removeEventListener('simplybignews_iq_updated', handleUpdate)
@@ -465,21 +467,23 @@ export function NewsIqDailyChallengeCard({
   const [isChallengeDone, setIsChallengeDone] = useState(false)
 
   // Pick questions set by day
-  const dayOfYear = Math.floor(
-    (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 1000 / 60 / 60 / 24
+  const [dayOfYear] = useState(() =>
+    Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 1000 / 60 / 60 / 24)
   )
   const questionSet = DAILY_QUESTION_SETS[dayOfYear % DAILY_QUESTION_SETS.length]
   const todayDateStr = new Date().toISOString().slice(0, 10)
 
   useEffect(() => {
     const p = getStoredProfile()
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser-only read after hydration; lazy useState init would cause an SSR hydration mismatch
     setProfile(p)
     if (p.lastPlayedDate === todayDateStr) {
       setIsChallengeDone(true)
     }
 
-    const handleUpdate = (e: any) => {
-      if (e.detail) setProfile(e.detail)
+    const handleUpdate = (e: Event) => {
+      const detail = (e as CustomEvent<NewsIqProfile>).detail
+      if (detail) setProfile(detail)
     }
     window.addEventListener('simplybignews_iq_updated', handleUpdate)
     return () => window.removeEventListener('simplybignews_iq_updated', handleUpdate)
@@ -704,6 +708,7 @@ export function NewsIqScorecardModal({
 
   useEffect(() => {
     if (isOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- refresh from localStorage each time the modal opens
       setProfile(getStoredProfile())
     }
   }, [isOpen])

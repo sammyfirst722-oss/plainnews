@@ -86,9 +86,15 @@ export function PlainNewsClient({ initialStories }: PlainNewsClientProps) {
   const [readStoryIds, setReadStoryIds] = useState<string[]>([])
   const [visibleCount, setVisibleCount] = useState<number>(9)
 
-  useEffect(() => {
+  const [prevFilters, setPrevFilters] = useState({ selectedCategory, selectedState, searchQuery })
+  if (
+    prevFilters.selectedCategory !== selectedCategory ||
+    prevFilters.selectedState !== selectedState ||
+    prevFilters.searchQuery !== searchQuery
+  ) {
+    setPrevFilters({ selectedCategory, selectedState, searchQuery })
     setVisibleCount(9)
-  }, [selectedCategory, selectedState, searchQuery])
+  }
 
   // Load saved bookmarks and VIP status
   useEffect(() => {
@@ -97,6 +103,7 @@ export function PlainNewsClient({ initialStories }: PlainNewsClientProps) {
         const params = new URLSearchParams(window.location.search)
         const stateParam = params.get('state')?.toLowerCase()
         if (stateParam) {
+          // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser-only read after hydration; lazy useState init would cause an SSR hydration mismatch
           setSelectedState(stateParam)
         }
         const sessionId = params.get('session_id')

@@ -93,6 +93,7 @@ export function SpotTheFake({ onOpenVipModal }: SpotTheFakeProps) {
   useEffect(() => {
     try {
       const savedStreak = localStorage.getItem('plainnews_fake_streak')
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser-only read after hydration; lazy useState init would cause an SSR hydration mismatch
       if (savedStreak) setStreak(parseInt(savedStreak, 10) || 1)
 
       const lastPlayed = localStorage.getItem('plainnews_fake_played_date')
@@ -289,7 +290,7 @@ export function SpotTheFake({ onOpenVipModal }: SpotTheFakeProps) {
                 </span>
               </div>
               <p className="text-xs sm:text-sm font-bold text-foreground">
-                Get tomorrow\'s mystery headline + today\'s 2-minute smart cut briefing at 7 AM.
+                Get tomorrow&apos;s mystery headline + today&apos;s 2-minute smart cut briefing at 7 AM.
               </p>
             </div>
 

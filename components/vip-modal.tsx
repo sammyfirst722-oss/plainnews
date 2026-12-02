@@ -17,6 +17,7 @@ export function VipModal({ isOpen, onClose, onVipSuccess }: VipModalProps) {
   const [inAndroidApp, setInAndroidApp] = useState(false)
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser-only read after hydration; lazy useState init would cause an SSR hydration mismatch
     setInAndroidApp(isAndroidApp())
   }, [isOpen])
 
@@ -40,9 +41,9 @@ export function VipModal({ isOpen, onClose, onVipSuccess }: VipModalProps) {
       }
 
       window.location.href = data.checkoutUrl
-    } catch (err: any) {
+    } catch (err) {
       console.error('Checkout error:', err)
-      setError(err.message || 'Something went wrong.')
+      setError((err instanceof Error && err.message) || 'Something went wrong.')
       setIsLoading(null)
     }
   }

@@ -43,7 +43,7 @@ interface NewsMapProps {
   onRewardXp?: (amount: number, reason: string) => void
 }
 
-const MemoGeo = memo(function MemoGeo(props: any) {
+const MemoGeo = memo(function MemoGeo(props: React.ComponentProps<typeof Geography>) {
   return <Geography {...props} />
 })
 
@@ -150,6 +150,7 @@ export default function NewsMap({
 
   // Sync zoom and center when selectedState changes
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset city selection whenever the selected state changes
     setSelectedCity(null)
     if (selectedState && STATE_COORDINATES[selectedState]) {
       setCenter(STATE_COORDINATES[selectedState])
@@ -211,13 +212,13 @@ export default function NewsMap({
     setCenter([-96, 38])
   }
   const onPointerDownTrack = (e: React.PointerEvent) => {
-    pointerStartRef.current = { x: e.clientX, y: e.clientY, t: Date.now() }
+    pointerStartRef.current = { x: e.clientX, y: e.clientY, t: e.timeStamp }
   }
   const onPointerUpTrack = (e: React.PointerEvent, stateName: string) => {
     if (pointerStartRef.current) {
       const dx = Math.abs(e.clientX - pointerStartRef.current.x)
       const dy = Math.abs(e.clientY - pointerStartRef.current.y)
-      const dt = Date.now() - pointerStartRef.current.t
+      const dt = e.timeStamp - pointerStartRef.current.t
       if (dx < 15 && dy < 15 && dt < 450) {
         handleStateClick(stateName)
       }
@@ -228,7 +229,7 @@ export default function NewsMap({
     if (pointerStartRef.current) {
       const dx = Math.abs(e.clientX - pointerStartRef.current.x)
       const dy = Math.abs(e.clientY - pointerStartRef.current.y)
-      const dt = Date.now() - pointerStartRef.current.t
+      const dt = e.timeStamp - pointerStartRef.current.t
       if (dx < 15 && dy < 15 && dt < 450) {
         if (cityName && selectedState === stateName) {
           handleCityToggle(cityName, stateName, coords)
@@ -505,7 +506,7 @@ export default function NewsMap({
                         onMouseEnter={() => setHoveredState(name || null)}
                         onMouseLeave={() => setHoveredState(null)}
                         onPointerDown={onPointerDownTrack}
-                        onPointerUp={(e: any) => {
+                        onPointerUp={(e: React.PointerEvent) => {
                           if (name) onPointerUpTrack(e, name)
                         }}
                         onClick={() => {
@@ -591,11 +592,13 @@ export default function NewsMap({
                       key={key}
                       coordinates={coords}
                       onPointerDown={onPointerDownTrack}
-                      onPointerUp={(e: any) => onPointerUpTrackMarker(e, state, city, coords)}
+                      // eslint-disable-next-line react-hooks/refs -- handlers only read refs inside pointer/click events, never during render
+                      onPointerUp={(e: React.PointerEvent) => onPointerUpTrackMarker(e, state, city, coords)}
                       onClick={() => {
                         if (city && selectedState === state) {
                           handleCityToggle(city, state, coords)
                         } else {
+                          // eslint-disable-next-line react-hooks/refs -- handlers only read refs inside pointer/click events, never during render
                           handleStateClick(state)
                         }
                       }}

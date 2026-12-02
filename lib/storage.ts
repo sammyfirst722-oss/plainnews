@@ -16,6 +16,9 @@ export interface Subscriber {
   subscribedAt: string
 }
 
+// Older archived stories may carry `publishedAt` instead of `pubDate`
+type LegacyDated = NewsStory & { publishedAt?: string }
+
 const STORIES_FILE = 'stories-archive.json'
 const SPEND_FILE = 'spend-tracker.json'
 const SUBSCRIBERS_FILE = 'subscribers.json'
@@ -63,7 +66,7 @@ function hasBlobConfig(): boolean {
 /**
  * Async background flush to Vercel Blob
  */
-export async function persistToBlob(filename: string, data: any): Promise<void> {
+export async function persistToBlob(filename: string, data: unknown): Promise<void> {
   if (!hasBlobConfig()) return
 
   try {
@@ -71,8 +74,8 @@ export async function persistToBlob(filename: string, data: any): Promise<void> 
       access: 'private',
       addRandomSuffix: false,
     })
-  } catch (err: any) {
-    console.warn(`[Storage] Blob persist failed for ${filename}:`, err.message)
+  } catch (err) {
+    console.warn(`[Storage] Blob persist failed for ${filename}:`, err instanceof Error ? err.message : err)
   }
 }
 
@@ -92,8 +95,8 @@ export async function fetchFromBlob<T>(filename: string): Promise<T | null> {
 
     const parsed = await new Response(res.stream).json()
     return parsed as T
-  } catch (err: any) {
-    console.warn(`[Storage] Blob fetch failed for ${filename}:`, err.message)
+  } catch (err) {
+    console.warn(`[Storage] Blob fetch failed for ${filename}:`, err instanceof Error ? err.message : err)
     return null
   }
 }
@@ -186,7 +189,7 @@ export function saveArchivedStories(newStories: NewsStory[]): void {
   const now = Date.now()
   // Rolling 30-day retention window: keep all stories published within the last 30 days
   const validStories = Array.from(map.values()).filter((story) => {
-    const rawDate = story.pubDate || (story as any).publishedAt
+    const rawDate = story.pubDate || (story as LegacyDated).publishedAt
     if (!rawDate) return true
     const time = new Date(rawDate).getTime()
     if (isNaN(time)) return true
@@ -195,8 +198,8 @@ export function saveArchivedStories(newStories: NewsStory[]): void {
 
   // Sort newest first
   validStories.sort((a, b) => {
-    const timeA = new Date(a.pubDate || (a as any).publishedAt || 0).getTime() || 0
-    const timeB = new Date(b.pubDate || (b as any).publishedAt || 0).getTime() || 0
+    const timeA = new Date(a.pubDate || (a as LegacyDated).publishedAt || 0).getTime() || 0
+    const timeB = new Date(b.pubDate || (b as LegacyDated).publishedAt || 0).getTime() || 0
     return timeB - timeA
   })
 

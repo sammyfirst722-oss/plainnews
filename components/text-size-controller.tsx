@@ -15,6 +15,7 @@ export function TextSizeController({ textSize, setTextSize }: TextSizeController
   const [mounted, setMounted] = React.useState(false)
 
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser-only read after hydration; lazy useState init would cause an SSR hydration mismatch
     setMounted(true)
     try {
       const saved = localStorage.getItem('simplybignews-text-size')

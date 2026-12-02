@@ -68,6 +68,7 @@ export function WaterCooler() {
     try {
       const savedVote = localStorage.getItem(`plainnews_vote_${currentTopic.id}`)
       if (savedVote === 'A' || savedVote === 'B') {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser-only read after hydration; lazy useState init would cause an SSR hydration mismatch
         setSelectedSide(savedVote)
       }
     } catch {}
