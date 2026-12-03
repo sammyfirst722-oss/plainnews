@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import { useIsClient } from '@/lib/use-is-client'
 import { Sparkles, CheckCircle2, XCircle, Share2, Mail, Flame, Crown, ShieldCheck } from 'lucide-react'
 import { rewardGlobalNewsIqXp } from './news-iq'
 
@@ -87,7 +88,9 @@ export function SpotTheFake({ onOpenVipModal }: SpotTheFakeProps) {
   const [subscribeMsg, setSubscribeMsg] = useState('')
   const [copied, setCopied] = useState(false)
 
-  const challengeIndex = new Date().getDate() % DAILY_CHALLENGES.length
+  const isClient = useIsClient()
+  const now = new Date()
+  const challengeIndex = (isClient ? now.getDate() : now.getUTCDate()) % DAILY_CHALLENGES.length
   const currentChallenge = DAILY_CHALLENGES[challengeIndex]
 
   useEffect(() => {

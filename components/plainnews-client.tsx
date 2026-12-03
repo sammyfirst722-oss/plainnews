@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import React, { useState, useEffect, useMemo } from 'react'
+import { useIsClient } from '@/lib/use-is-client'
 import { NewsStory, NewsCategory, TextSize } from '@/lib/types'
 import { TextSizeController } from './text-size-controller'
 import { StoryDetailModal } from './story-detail-modal'
@@ -236,6 +237,7 @@ export function PlainNewsClient({ initialStories }: PlainNewsClientProps) {
   const spotlightStory = filteredStories[0] || stories[0]
   const remainingStories = filteredStories.slice(1)
 
+  const isClient = useIsClient()
   const todayFormatted = useMemo(() => {
     const d = new Date()
     const options: Intl.DateTimeFormatOptions = {
@@ -243,14 +245,15 @@ export function PlainNewsClient({ initialStories }: PlainNewsClientProps) {
       month: 'long',
       day: 'numeric',
       year: 'numeric',
+      timeZone: isClient ? undefined : 'UTC',
     }
-    const hour = d.getHours()
+    const hour = isClient ? d.getHours() : d.getUTCHours()
     const edition = hour < 12 ? 'Morning Edition' : hour < 17 ? 'Afternoon Edition' : 'Evening Edition'
     return {
       date: d.toLocaleDateString('en-US', options),
       edition,
     }
-  }, [])
+  }, [isClient])
 
   const headlineClass =
     textSize === 'xlarge'

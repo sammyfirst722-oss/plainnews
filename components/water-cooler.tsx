@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import { useIsClient } from '@/lib/use-is-client'
 import { rewardGlobalNewsIqXp } from './news-iq'
 import { MessageSquare, ThumbsUp, ThumbsDown, CheckCircle2, Share2, Sparkles, Scale, TrendingUp } from 'lucide-react'
 
@@ -61,10 +62,13 @@ export function WaterCooler() {
   const [copied, setCopied] = useState(false)
 
   // Pick topic based on day
-  const topicIndex = new Date().getDate() % WATER_COOLER_TOPICS.length
+  const isClient = useIsClient()
+  const now = new Date()
+  const topicIndex = (isClient ? now.getDate() : now.getUTCDate()) % WATER_COOLER_TOPICS.length
   const currentTopic = WATER_COOLER_TOPICS[topicIndex]
 
   useEffect(() => {
+    if (!isClient) return
     try {
       const savedVote = localStorage.getItem(`plainnews_vote_${currentTopic.id}`)
       if (savedVote === 'A' || savedVote === 'B') {
@@ -72,7 +76,7 @@ export function WaterCooler() {
         setSelectedSide(savedVote)
       }
     } catch {}
-  }, [currentTopic.id])
+  }, [isClient, currentTopic.id])
 
   const handleVote = (side: 'A' | 'B') => {
     if (selectedSide) return
@@ -207,8 +211,8 @@ export function WaterCooler() {
       {selectedSide && (
         <div className="space-y-2 mb-5">
           <div className="flex items-center justify-between text-xs font-bold text-muted-foreground">
-            <span>Side A: {pctA}% ({votesA.toLocaleString()} votes)</span>
-            <span>Side B: {pctB}% ({votesB.toLocaleString()} votes)</span>
+            <span>Side A: {pctA}% ({votesA.toLocaleString('en-US')} votes)</span>
+            <span>Side B: {pctB}% ({votesB.toLocaleString('en-US')} votes)</span>
           </div>
           <div className="w-full h-3 rounded-full bg-muted overflow-hidden flex">
             <div

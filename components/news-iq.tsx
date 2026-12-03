@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback } from 'react'
+import { useIsClient } from '@/lib/use-is-client'
 import type { NewsIqProfile, NewsIqQuestion } from '@/lib/types'
 import {
   Brain,
@@ -333,21 +334,23 @@ const DAILY_QUESTION_SETS: NewsIqQuestion[][] = [
 
 const STORAGE_KEY = 'simplybignews_iq_profile_v1'
 
+// What the server renders. Components start from this and load the saved profile in an
+// effect, so returning visitors do not get a server/browser text mismatch.
+const DEFAULT_PROFILE: NewsIqProfile = {
+  score: 120,
+  level: 1,
+  levelTitle: 'Curious Citizen',
+  xp: 0,
+  nextLevelXp: 100,
+  streak: 1,
+  questionsAnswered: 0,
+  questionsCorrect: 0,
+  lastPlayedDate: '',
+  percentile: 78,
+}
+
 export function getStoredProfile(): NewsIqProfile {
-  if (typeof window === 'undefined') {
-    return {
-      score: 120,
-      level: 1,
-      levelTitle: 'Curious Citizen',
-      xp: 0,
-      nextLevelXp: 100,
-      streak: 1,
-      questionsAnswered: 0,
-      questionsCorrect: 0,
-      lastPlayedDate: '',
-      percentile: 78,
-    }
-  }
+  if (typeof window === 'undefined') return DEFAULT_PROFILE
 
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
@@ -421,7 +424,7 @@ export function rewardGlobalNewsIqXp(amount: number, reason: string) {
 // 1. TOP HEADER WIDGET PILL (SHOWS REAL-TIME NEWS IQ)
 // ===========================================================================
 export function NewsIqHeaderPill({ onOpenModal }: { onOpenModal: () => void }) {
-  const [profile, setProfile] = useState<NewsIqProfile>(getStoredProfile())
+  const [profile, setProfile] = useState<NewsIqProfile>(DEFAULT_PROFILE)
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time browser-only read after hydration; lazy useState init would cause an SSR hydration mismatch
@@ -459,7 +462,7 @@ export function NewsIqDailyChallengeCard({
 }: {
   onOpenScorecard: () => void
 }) {
-  const [profile, setProfile] = useState<NewsIqProfile>(getStoredProfile())
+  const [profile, setProfile] = useState<NewsIqProfile>(DEFAULT_PROFILE)
   const [currentStep, setCurrentStep] = useState(0)
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null)
   const [hasAnsweredStep, setHasAnsweredStep] = useState(false)
@@ -467,9 +470,12 @@ export function NewsIqDailyChallengeCard({
   const [isChallengeDone, setIsChallengeDone] = useState(false)
 
   // Pick questions set by day
-  const [dayOfYear] = useState(() =>
-    Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 1000 / 60 / 60 / 24)
-  )
+  const isClient = useIsClient()
+  const now = new Date()
+  const yearStart = isClient
+    ? new Date(now.getFullYear(), 0, 0).getTime()
+    : Date.UTC(now.getUTCFullYear(), 0, 0)
+  const dayOfYear = Math.floor((now.getTime() - yearStart) / 1000 / 60 / 60 / 24)
   const questionSet = DAILY_QUESTION_SETS[dayOfYear % DAILY_QUESTION_SETS.length]
   const todayDateStr = new Date().toISOString().slice(0, 10)
 
@@ -703,7 +709,7 @@ export function NewsIqScorecardModal({
   isOpen: boolean
   onClose: () => void
 }) {
-  const [profile, setProfile] = useState<NewsIqProfile>(getStoredProfile())
+  const [profile, setProfile] = useState<NewsIqProfile>(DEFAULT_PROFILE)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
