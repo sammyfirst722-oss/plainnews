@@ -1,18 +1,39 @@
 {
   "title": "High-Yield Savings Accounts vs CDs: Where to Park Cash Safely",
   "slug": "high-yield-savings-accounts-vs-cds-where-to-park-cash-safely",
-  "bigPicture": "Both keep your money safe, but one lets you grab cash anytime while the other pays more if you wait.",
+  "bigPicture": "Both keep your money safe, but a high-yield savings account lets you take cash out anytime while a CD locks your money in for a set term in exchange for a fixed rate.",
   "whatYouNeedToKnow": [
-    "High-yield savings accounts pay extra money the bank gives you, and you can take cash out anytime.",
-    "CDs pay more extra money, but you must leave it alone for a set time.",
-    "Both are safe up to $250,000 per bank, backed by the government."
+    "High-yield savings accounts pay interest that can change over time, and you can withdraw money when you need it.",
+    "Certificates of Deposit (CDs) usually lock in a fixed interest rate for a set term, such as 6 months or 1 year.",
+    "At FDIC-insured banks and NCUA-insured credit unions, standard deposit insurance covers up to $250,000 per depositor, per institution, per ownership category.",
+    "Checking, savings, and CD balances held in the same ownership category at the same bank are added together under that $250,000 limit."
   ],
   "commonMistakesToAvoid": [
-    "Taking money out of a CD too early means losing some of that extra money.",
-    "Picking an account just because the rate is high without checking fees."
+    "Taking money out of a CD before it matures: federal rules require at least 7 days' simple interest if withdrawn in the first 6 days, and banks often charge months of interest as an early withdrawal penalty.",
+    "Putting more than $250,000 in single accounts at the same bank without checking your total insured coverage.",
+    "Picking an account just for a teaser rate without reading the account agreement for fees or minimum balances."
   ],
   "actionSteps": [
-    "List how much cash you might need in the next 12 months.",
-    "Compare rates at your bank and online, then pick the best fit for your needs."
-  ]
+    "List how much cash you might need within the next 12 months and keep that money accessible in savings.",
+    "Read the early withdrawal penalty in the CD account agreement before locking cash into a term.",
+    "Confirm the bank is FDIC-insured or the credit union is NCUA-insured, and check total balances per bank."
+  ],
+  "reviewed": {
+    "on": "2026-12-03",
+    "sources": [
+      {
+        "label": "FDIC: Your Insured Deposits",
+        "url": "https://www.fdic.gov/resources/deposit-insurance/brochures/insured-deposits"
+      },
+      {
+        "label": "HelpWithMyBank (OCC): Certificates of Deposit",
+        "url": "https://www.helpwithmybank.gov/help-topics/bank-accounts/certificates-of-deposit/index-certificates-of-deposit.html"
+      },
+      {
+        "label": "MyCreditUnion (NCUA): Share Insurance",
+        "url": "https://mycreditunion.gov/protect-your-money/share-insurance"
+      }
+    ],
+    "note": "Checked $250,000 aggregation limit and NCUA credit union coverage; added federal 6-day/7-day minimum CD penalty rule from OCC HelpWithMyBank. General information, not financial advice."
+  }
 }

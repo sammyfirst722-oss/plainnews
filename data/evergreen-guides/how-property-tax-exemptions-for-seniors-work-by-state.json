@@ -1,18 +1,34 @@
 {
   "title": "How Property Tax Exemptions for Seniors Work by State",
   "slug": "how-property-tax-exemptions-for-seniors-work-by-state",
-  "bigPicture": "Most states offer lower property taxes for seniors, but each state has its own rules.",
+  "bigPicture": "Property taxes are run by local and state offices, not the federal government, and most states offer senior discounts, freezes, or deferrals with rules set locally.",
   "whatYouNeedToKnow": [
-    "Every state sets its own age, income, and home-value limits.",
-    "You must usually live in the home as your main house to qualify.",
-    "Some states freeze your tax bill at a set amount, while others give a flat discount."
+    "There is no single federal property tax exemption for seniors — every state and county sets its own age, income, and home-value rules.",
+    "You usually must own and live in the home as your main residence to qualify.",
+    "Relief can come as a homestead exemption that lowers taxable value, a tax freeze that locks your assessment or bill, or a deferral paid when the home is sold."
   ],
   "commonMistakesToAvoid": [
-    "Waiting until tax day to apply. Many offices need forms months early.",
-    "Assuming you do not qualify because of income. Some programs help moderate incomes."
+    "Waiting until the tax bill due date to apply — many county offices require exemption applications months earlier.",
+    "Assuming you do not qualify without checking your county or city assessor's current income limits.",
+    "Forgetting to renew if your local program requires annual proof of income or residency."
   ],
   "actionSteps": [
-    "Call your county tax office or visit their website to find the senior exemption form.",
-    "Fill out the form with proof of age, income, and that the home is your main house."
-  ]
+    "Find your county or city tax assessor's office through your local government website.",
+    "Ask which senior homestead exemption, tax freeze, or deferral forms apply to your home and check the filing deadline.",
+    "Gather proof of age, residency, and income if required, and keep a copy of your filed application. General information, not tax advice."
+  ],
+  "reviewed": {
+    "on": "2026-12-03",
+    "sources": [
+      {
+        "label": "USAGov: Local Governments & Property Taxes",
+        "url": "https://www.usa.gov/local-governments"
+      },
+      {
+        "label": "USAGov: State Taxes",
+        "url": "https://www.usa.gov/state-taxes"
+      }
+    ],
+    "note": "Checked against USAGov; kept general scope with no unverified state-by-state dollar figures because rules are set by states and counties."
+  }
 }

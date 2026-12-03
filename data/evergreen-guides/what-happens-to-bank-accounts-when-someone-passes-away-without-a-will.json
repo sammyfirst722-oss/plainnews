@@ -1,22 +1,35 @@
 {
   "title": "What Happens to Bank Accounts When Someone Passes Away Without a Will",
   "slug": "what-happens-to-bank-accounts-when-someone-passes-away-without-a-will",
-  "bigPicture": "When there is no will, the bank freezes the account and the state decides who gets the money based on family ties.",
+  "bigPicture": "Without a will, sole bank accounts are usually frozen until a court-appointed representative steps in under state rules, while joint survivorship and Payable-on-Death accounts pass directly.",
   "whatYouNeedToKnow": [
-    "The bank will freeze the account once it learns of the death — no one can withdraw money yet.",
-    "Each state has rules that decide who gets the money, usually starting with a spouse or children.",
-    "Joint accounts often pass directly to the surviving owner, bypassing the freeze.",
-    "Smaller accounts may have a simpler process than large ones."
+    "If the account is solely in the deceased person's name with no beneficiary, the bank usually freezes outgoing activity once notified until a court appoints an administrator.",
+    "Joint accounts held with rights of survivorship generally pass straight to the surviving co-owner without probate, though accounts titled as tenants in common do not.",
+    "Accounts with a Payable-on-Death (POD) beneficiary also skip probate and pay directly to the named person once the bank verifies a certified death certificate and ID.",
+    "For sole accounts with no beneficiary, valid debts and taxes are settled first, and state intestacy laws decide which family members inherit what remains."
   ],
   "commonMistakesToAvoid": [
-    "Trying to withdraw money before the bank clears it — this can cause legal trouble.",
-    "Assuming the money automatically goes to one family member without checking state rules.",
-    "Waiting too long to notify the bank, which can delay everything."
+    "Using the deceased person's debit card or withdrawing money from a sole account before the bank and probate process clear it.",
+    "Assuming a joint account automatically includes survivorship without checking the original account agreement.",
+    "Waiting too long to notify the bank, which can delay automatic bill stops and estate paperwork."
   ],
   "actionSteps": [
-    "Get certified copies of the death certificate.",
-    "Call the bank and let them know the person has passed away.",
-    "Ask the bank what documents they need next.",
-    "Talk to a local estate attorney if the process feels overwhelming."
-  ]
+    "Request several certified copies of the death certificate.",
+    "Call the bank or credit union to report the death, confirm how the account was titled, and ask what documents they require.",
+    "Ask a local probate court clerk or estate attorney whether your state offers a small-estate process. General information, not legal advice."
+  ],
+  "reviewed": {
+    "on": "2026-12-03",
+    "sources": [
+      {
+        "label": "CFPB: Managing Someone Else's Money",
+        "url": "https://www.consumerfinance.gov/consumer-tools/managing-someone-elses-money/"
+      },
+      {
+        "label": "FDIC: Financial Products That Are Insured (Trust & POD Accounts)",
+        "url": "https://www.fdic.gov/resources/deposit-insurance/financial-products-insured"
+      }
+    ],
+    "note": "Added Payable-on-Death (POD) distinction and tenants-in-common caveat per CFPB/FDIC; kept state-specific probate steps general."
+  }
 }

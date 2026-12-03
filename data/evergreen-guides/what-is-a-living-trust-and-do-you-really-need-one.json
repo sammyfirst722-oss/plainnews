@@ -1,18 +1,35 @@
 {
   "title": "What Is a Living Trust and Do You Really Need One?",
   "slug": "what-is-a-living-trust-and-do-you-really-need-one",
-  "bigPicture": "A living trust is a paper that says who gets your stuff after you die, and it can skip the court process.",
+  "bigPicture": "A revocable living trust is a legal document that holds assets you transfer into it while you are alive, can be changed anytime, and helps those specific assets skip probate court after death.",
   "whatYouNeedToKnow": [
-    "It holds your money, house, and things while you are alive.",
-    "You can change it or cancel it anytime you want.",
-    "It helps your family avoid a long court process after you die."
+    "You can update, change beneficiaries on, or cancel a revocable living trust as long as you are able to make decisions.",
+    "Only assets actually retitled or transferred into the trust avoid probate through the trust — anything left outside may still go through probate.",
+    "At FDIC-insured banks, trust deposits (including formal living trusts and Payable-on-Death accounts) are insured up to $250,000 per eligible beneficiary, up to $1,250,000 total per owner per bank.",
+    "A living trust does not by itself replace a will (for example, naming guardians for minor children) or eliminate estate taxes."
   ],
   "commonMistakesToAvoid": [
-    "Thinking a trust covers everything if you don't put your house and bank accounts into it.",
-    "Forgetting to name a backup person in charge if your first choice can't serve."
+    "Signing a living trust document and never moving your house deed or bank accounts into the trust's name.",
+    "Forgetting to name a backup (successor) trustee in case your first choice cannot serve.",
+    "Assuming Payable-on-Death (POD) bank designations or joint accounts aren't enough for simple estates without asking an estate attorney."
   ],
   "actionSteps": [
-    "List what you own and decide who gets each item.",
-    "Talk to an estate lawyer to make the trust fit your state rules."
-  ]
+    "List your accounts, property, and existing beneficiary designations (like POD on bank accounts).",
+    "Compare simple tools like beneficiary designations and a will against a living trust based on your state's probate rules.",
+    "Talk with a licensed estate attorney in your state before drafting or retitling property. General information, not legal advice."
+  ],
+  "reviewed": {
+    "on": "2026-12-03",
+    "sources": [
+      {
+        "label": "FDIC: Deposit Insurance for Trust Accounts",
+        "url": "https://www.fdic.gov/resources/deposit-insurance/financial-products-insured"
+      },
+      {
+        "label": "CFPB: Managing Someone Else's Money",
+        "url": "https://www.consumerfinance.gov/consumer-tools/managing-someone-elses-money/"
+      }
+    ],
+    "note": "Added funding requirement caveat and verified FDIC unified trust coverage limit ($250k per eligible beneficiary up to $1.25M for 5+)."
+  }
 }

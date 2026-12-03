@@ -1,19 +1,38 @@
 {
   "title": "Inheritance Tax vs Estate Tax: What Most Families Don’t Know",
   "slug": "inheritance-tax-vs-estate-tax-what-most-families-don-t-know",
-  "bigPicture": "Estate tax is taken from the dead person's money before family sees it. Inheritance tax is paid by the person who receives the gift. Most families pay neither.",
+  "bigPicture": "Estate tax is taken from the deceased person's estate before money is handed out, while inheritance tax is paid by the person who receives it. Most families pay neither.",
   "whatYouNeedToKnow": [
-    "The federal estate tax only hits estates over $13 million. Most families are far below that.",
-    "Only a few states charge inheritance tax. Most states charge nothing.",
-    "The estate pays estate tax. The heir pays inheritance tax. They are two different bills."
+    "For people who pass away in 2026, the IRS federal estate tax basic exclusion amount is $15 million per person — estates below that threshold generally owe no federal estate tax.",
+    "Only a small number of states charge a state estate tax or a state inheritance tax, and thresholds vary widely by state.",
+    "Even in states with an inheritance tax, spouses and close family members are often exempt or taxed at lower rates than distant relatives or non-relatives."
   ],
   "commonMistakesToAvoid": [
-    "Thinking every inheritance is taxed.",
-    "Missing filing deadlines because you did not know the tax existed."
+    "Assuming every inheritance triggers federal taxes or relying on outdated federal exclusion amounts.",
+    "Confusing state estate tax (paid by the estate) with state inheritance tax (paid by the heir).",
+    "Missing state or federal filing deadlines when an estate does need to file Form 706 or a state return."
   ],
   "actionSteps": [
-    "Find out if your state has an estate or inheritance tax.",
-    "Gather death certificates and account statements in one safe place.",
-    "Ask a fee-only estate planner for a plain-English review."
-  ]
+    "Check your state's official department of revenue website to see whether your state charges an estate or inheritance tax.",
+    "Gather death certificates and account statements so an executor or administrator can total the estate.",
+    "Ask a qualified tax preparer or estate attorney before filing or making portability elections. General information, not tax or legal advice."
+  ],
+  "reviewed": {
+    "on": "2026-12-03",
+    "sources": [
+      {
+        "label": "IRS: Estate Tax Overview",
+        "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax"
+      },
+      {
+        "label": "IRS: Tax Year 2026 Inflation Adjustments",
+        "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill"
+      },
+      {
+        "label": "USAGov: State Taxes",
+        "url": "https://www.usa.gov/state-taxes"
+      }
+    ],
+    "note": "Updated outdated $13M figure to the verified 2026 IRS basic exclusion amount of $15,000,000."
+  }
 }
