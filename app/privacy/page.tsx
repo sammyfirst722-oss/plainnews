@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft, ShieldCheck, HardDrive, Mail, EyeOff } from 'lucide-react'
+import { adsConfig } from '@/lib/ads.config'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | PlainNews',
@@ -32,10 +33,18 @@ export default function PrivacyPage() {
         <div className="space-y-6 text-sm leading-relaxed text-muted-foreground">
           <section>
             <h2 className="text-lg font-bold text-foreground mb-2">1. Overview</h2>
-            <p>
-              SimplyBigNews (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is built to deliver One Nation - One Truth - One Location. We are committed to complete privacy and
-              do not sell your personal data or track your reading habits across third-party websites.
-            </p>
+            {adsConfig.enabled ? (
+              <p>
+                SimplyBigNews (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is built to deliver One Nation - One Truth - One Location. We do
+                not sell your personal data. Story and guide pages show ads from Google, which uses cookies as described under
+                &quot;Advertising&quot; below. VIP Pass members see no ads.
+              </p>
+            ) : (
+              <p>
+                SimplyBigNews (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is built to deliver One Nation - One Truth - One Location. We are committed to complete privacy and
+                do not sell your personal data or track your reading habits across third-party websites.
+              </p>
+            )}
           </section>
 
           <section>
@@ -68,9 +77,43 @@ export default function PrivacyPage() {
             </p>
           </section>
 
+          {/* Shown only while Google AdSense is switched on (see lib/ads.config.ts and ADS.md). */}
+          {adsConfig.enabled && (
+            <section>
+              <h2 className="text-lg font-bold text-foreground mb-2">5. Advertising</h2>
+              <p className="mb-2">
+                Story and guide pages may show ads served by Google AdSense. VIP Pass members do not see ads. Google and its
+                partners use cookies and similar technologies to serve and measure ads and to limit fraud, and may use
+                information about your visits to this and other websites to show ads based on your interests.
+              </p>
+              <p>
+                You can turn off personalized ads at{' '}
+                <a
+                  href="https://adssettings.google.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-primary underline underline-offset-2"
+                >
+                  Google Ads Settings
+                </a>{' '}
+                and learn more in{' '}
+                <a
+                  href="https://policies.google.com/technologies/partner-sites"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-primary underline underline-offset-2"
+                >
+                  How Google uses information from sites that use its services
+                </a>
+                . Visitors in the European Economic Area, the UK, and Switzerland are asked for consent before personalized ads
+                are shown.
+              </p>
+            </section>
+          )}
+
           <section>
             <h2 className="text-lg font-bold text-foreground mb-2 flex items-center gap-2">
-              <Mail className="w-4 h-4 text-emerald-600" /> 5. Contact Us
+              <Mail className="w-4 h-4 text-emerald-600" /> {adsConfig.enabled ? '6' : '5'}. Contact Us
             </h2>
             <p>
               If you have any questions about this Privacy Policy, please email us directly at:{' '}

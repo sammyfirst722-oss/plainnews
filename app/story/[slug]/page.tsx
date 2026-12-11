@@ -6,6 +6,7 @@ import { DailyBriefingSignup } from '@/components/daily-briefing-signup'
 import Link from 'next/link'
 import { ArrowLeft, CheckCircle2, HelpCircle, Lightbulb, ExternalLink, Share2, MapPin } from 'lucide-react'
 import { formatStateName } from '@/lib/location-extractor'
+import { AdSlot } from '@/components/ads/AdSlot'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -128,6 +129,9 @@ export default async function StoryPage({ params }: PageProps) {
             </ul>
           )}
         </div>
+
+        {/* Between the story and the jargon buster: a natural break, away from the signup form. */}
+        <AdSlot placement="storyDetail" />
 
         {story.plainWords && story.plainWords.length > 0 && (
           <div className="space-y-4 pt-4 border-t-2 border-border/60">

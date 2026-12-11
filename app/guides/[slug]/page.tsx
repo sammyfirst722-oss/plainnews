@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import { getPublishedGuide, getPublishedGuides } from '@/lib/guides'
+import { AdSlot } from '@/components/ads/AdSlot'
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -64,6 +65,9 @@ export default async function GuidePage({ params }: PageProps) {
         <Section title="What you need to know" items={g.whatYouNeedToKnow} />
         <Section title="Common mistakes to avoid" items={g.commonMistakesToAvoid} />
         <Section title="What to do next" items={g.actionSteps} ordered />
+
+        {/* After the guide's steps, before the sources list. */}
+        <AdSlot placement="guideDetail" />
 
         <section className="space-y-2 pt-4 border-t-2 border-border/60">
           <h2 className="text-sm font-black uppercase tracking-wider text-muted-foreground">
