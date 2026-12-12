@@ -30,7 +30,7 @@ All ad ids live in one file: `lib/ads.config.ts`. The ad box is `components/ads/
    - `NEXT_PUBLIC_ADSENSE_ENABLED` = `true`
    - Optional while testing: `NEXT_PUBLIC_ADSENSE_TEST_MODE` = `true` (adds `data-adtest="on"`; remove for real earnings)
 6. **Redeploy.** `NEXT_PUBLIC_*` values are baked in at build time.
-7. **Privacy policy:** once ads are on, `/privacy` automatically swaps the "we don't track you across sites" sentence for an accurate one and shows "5. Advertising". Update `UPDATED` in `app/privacy/page.tsx` in the same release.
+7. **Privacy policy:** once ads are on, `/privacy` automatically swaps the "we don't track you across sites" sentence for an accurate one and shows "5. Advertising". It also covers what Google collects, consent and opt-outs, and `UPDATED` switches to the date that wording was written.
 8. **Google Play:** in Play Console > App content > Ads, change the answer to **"Yes, my app contains ads"** before the next release. The Android app is a Trusted Web Activity, which Google lists as a supported way to show AdSense ads.
 
 You can set `NEXT_PUBLIC_ADSENSE_CLIENT` alone first: `/ads.txt` then goes live (needed for AdSense site approval) while ads stay off.

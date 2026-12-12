@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   description: 'How PlainNews collects, uses, and protects your information and preferences.',
 }
 
-const UPDATED = 'September 24, 2026'
+// The ads wording below was written December 11, 2026; that date shows once ads are switched on.
+const UPDATED = adsConfig.enabled ? 'December 11, 2026' : 'September 24, 2026'
 const CONTACT = 'sammyfirst722@gmail.com'
 
 export default function PrivacyPage() {
@@ -54,6 +55,8 @@ export default function PrivacyPage() {
             <p>
               We do not require account registration or login to read news. We do not collect your
               name, phone number, location, or biometric data.
+              {adsConfig.enabled &&
+                ' On pages with ads, Google (not us) may receive your IP address, which can show your approximate area, as described in section 5.'}
             </p>
           </section>
 
@@ -105,8 +108,28 @@ export default function PrivacyPage() {
                 >
                   How Google uses information from sites that use its services
                 </a>
-                . Visitors in the European Economic Area, the UK, and Switzerland are asked for consent before personalized ads
-                are shown.
+                .
+              </p>
+              <p className="mt-2">
+                <strong className="text-foreground">What Google may collect:</strong> your IP address, browser and device
+                information, cookies or similar identifiers, the pages you view here, and how you interact with ads. We do not
+                send Google your saved articles or reading settings.
+              </p>
+              <p className="mt-2">
+                <strong className="text-foreground">Consent and opting out:</strong> visitors in the European Economic Area, the
+                UK, and Switzerland see a Google-certified consent message and are asked before cookies are used for
+                personalized ads, and can change that choice later from the same message. Anyone can opt out of some
+                third-party vendors&apos; cookies at{' '}
+                <a
+                  href="https://www.aboutads.info/choices"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-primary underline underline-offset-2"
+                >
+                  aboutads.info
+                </a>{' '}
+                or block cookies in browser settings (ads still show, but less relevant). The Android app shows these same
+                pages, so the same ads and choices apply there. SimplyBigNews is not directed at children under 13.
               </p>
             </section>
           )}
