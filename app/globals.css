@@ -166,3 +166,8 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Google AdSense: hide the labelled ad box when Google returns no ad. */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
